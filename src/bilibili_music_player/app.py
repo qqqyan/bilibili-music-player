@@ -21,7 +21,20 @@ from .repositories.cache_store import InvalidCachePath
 from .services.download_manager import manager as download_manager
 from .services.feedback_service import install_log_capture
 from .services.match_service import manager as match_manager
-from .routers import auth, cache, feedback, match, netease, playlist, search, settings, track, user
+from .routers import (
+    audiolist,
+    auth,
+    cache,
+    favorites,
+    feedback,
+    match,
+    netease,
+    playlist,
+    search,
+    settings,
+    track,
+    user,
+)
 
 
 @asynccontextmanager
@@ -70,6 +83,8 @@ app.include_router(track.router)
 app.include_router(match.router)
 app.include_router(netease.router)
 app.include_router(user.router)
+app.include_router(favorites.router)
+app.include_router(audiolist.router)
 app.include_router(cache.router)
 app.include_router(playlist.router)
 app.include_router(settings.router)

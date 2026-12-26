@@ -437,7 +437,10 @@ function onReplaceTrack(track) {
             匹配列表
           </button>
         </div>
-        <Playlist v-show="rightTab === 'playlist'" />
+        <Playlist
+          v-show="rightTab === 'playlist'"
+          @open-login="openSettings('account')"
+        />
         <MatchPanel
           v-show="rightTab === 'match'"
           @applied="store.loadPlaylist()"
@@ -457,6 +460,7 @@ function onReplaceTrack(track) {
       v-if="showSettings"
       :initial-tab="settingsTab"
       :logged-in="auth.logged_in"
+      :user="auth.user"
       @close="showSettings = false"
       @login-success="onLoginSuccess"
       @logout="doLogout"
