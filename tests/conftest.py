@@ -8,6 +8,7 @@ from bilibili_music_player.routers import (
     auth,
     cache,
     favorites,
+    feedback,
     match,
     netease,
     playlist,
@@ -31,6 +32,7 @@ def test_app():
     app.include_router(netease.router)
     app.include_router(favorites.router)
     app.include_router(audiolist.router)
+    app.include_router(feedback.router)
 
     @app.get("/api/health")
     async def health():
